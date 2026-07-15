@@ -3,8 +3,8 @@ import java.util.List;
 
 // ╔══════════════════════════════════════════════════════════╗
 //  SECTION 4 — แบบฝึกหัด (Exercise)
-//  ชื่อนักศึกษา : ___________________________
-//  รหัสนักศึกษา : ___________________________
+//  ชื่อนักศึกษา : นายภูริ ตั้งพงษ์
+//  รหัสนักศึกษา : 673380086-8
 // ╚══════════════════════════════════════════════════════════╝
 //
 //  โจทย์:
@@ -16,7 +16,7 @@ import java.util.List;
 //    ประเภท EXPRESS   →  100 บาท / กิโลกรัม
 //
 //  คำสั่ง:
-//    หา Bug และเติม code ในทุกจุดที่มี 👉 TODO
+//    หา Bug และเติม code     ในทุกจุดที่มี 👉 TODO
 //    แล้วรันให้ได้ผลลัพธ์ตาม ExpectedOutput_Section4.md
 // ══════════════════════════════════════════════════════════
 
@@ -56,12 +56,14 @@ class Shipment {
         final double STANDARD_RATE =  40.0;
         final double EXPRESS_RATE  = 100.0;
         double cost = 0;
+        
         if (type == ShipmentType.STANDARD) {
             cost = weightKg * STANDARD_RATE;
         } else {
             cost = weightKg * EXPRESS_RATE;
         }
-        return 0;  // ← ผิด ควร return cost
+        
+        return cost;  //  แก้ไขจาก 0 เป็น cost
     }
 
     // 👉 TODO B : toString() ยังไม่สมบูรณ์
@@ -70,7 +72,9 @@ class Shipment {
     //             แนะนำ: ใช้ String.format() และเรียก calculateCost()
     @Override
     public String toString() {
-        return "[" + trackingNumber + "] ???";  // ← เติมให้ครบ
+        // เพิ่มเว้นวรรคด้านหน้าตัวเลขค่าส่ง ให้ได้ระยะเยื้องตามรูปแบบในภาพ
+        return String.format("[%s]  %.2f กก. | %s |    %.2f บาท", 
+            trackingNumber, weightKg, type, calculateCost());
     }
 }
 
@@ -97,7 +101,8 @@ class ShippingCompany {
     //             แก้ loop condition ให้ถูกต้อง
     public double getTotalCost() {
         double total = 0;
-        for (int i = 0; i < 1; i++) {          // ← ผิด ควรเป็น i < shipments.size()
+        // แก้ไขจาก i < 1 เป็น i < shipments.size()
+        for (int i = 0; i < shipments.size(); i++) {          
             total += shipments.get(i).calculateCost();
         }
         return total;
@@ -107,16 +112,23 @@ class ShippingCompany {
     //             1) loop แสดงรายการแต่ละ shipment
     //             2) บรรทัดแสดงยอดรวม
     //             เติมทั้งสองส่วนนั้น
+  // 👉 TODO D : printSummary() วนลูปแสดงรายการและยอดรวม
     public void printSummary() {
         System.out.println("========================================");
         System.out.printf ("  บริษัท        : %s%n",   name);
         System.out.printf ("  จำนวน Shipment : %d รายการ%n", shipments.size());
         System.out.println("========================================");
 
-        // 1) วนลูปแสดงแต่ละ shipment ตรงนี้
+        // 1) วนลูปแสดงแต่ละ shipment
+        for (Shipment s : shipments) {
+            System.out.println(s);
+        }
 
-        System.out.println("----------------------------------------");
-        // 2) แสดงยอดรวมตรงนี้
+        // แก้ไขจาก "----" เป็น "====" เพื่อให้ตรงตาม Expected Output ในรูปภาพ
+        System.out.println("========================================");
+        
+        // 2) แสดงยอดรวม
+        System.out.printf ("  ยอดรวมค่าส่งทั้งหมด : %.2f บาท%n", getTotalCost());
     }
 }
 
